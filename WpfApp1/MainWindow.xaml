@@ -1,0 +1,130 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Icon="/favicon.ico"
+        PreviewKeyDown="MainWindow_PreviewKeyDown"
+        Title="MainWindow" Height="600" Width="1250">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Polja za unos -->
+        <StackPanel x:Name="DebtPanel" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="5">
+                <TextBlock Text="Ime"/>
+                <TextBox x:Name="ImeBox" Width="100"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Prezime"/>
+                <TextBox x:Name="PrezimeBox" Width="100"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="BrojTelefona"/>
+                <TextBox x:Name="BrojBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Dug (RSD)"/>
+                <TextBox x:Name="DugBox" Width="80"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Datum zaduženja"/>
+                <DatePicker Margin="5" x:Name="DatumPicker" Width="160"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <!-- Novi panel za unos otplate na rate -->
+        <StackPanel x:Name="InstallmentPanel" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+            <StackPanel Margin="5">
+                <TextBlock Text="Ime"/>
+                <TextBox x:Name="InstImeBox" Width="100"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Prezime"/>
+                <TextBox x:Name="InstPrezimeBox" Width="100"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="BrojTelefona"/>
+                <TextBox x:Name="InstBrojBox" Width="200"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Artikal"/>
+                <TextBox x:Name="ArtikalBox" Width="150"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Cena"/>
+                <TextBox x:Name="CenaBox" Width="80"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Broj rata"/>
+                <TextBox x:Name="BrojRataBox" Width="80"/>
+            </StackPanel>
+            <StackPanel Margin="5">
+                <TextBlock Text="Datum kupovine"/>
+                <DatePicker x:Name="DatumKupovinePicker" Width="160"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <!-- Dugme za dodavanje -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+            <Button Content="Dodaj mušteriju" Width="Auto" Margin="5" Click="AddButton_Click"/>
+            <Button Content="Istorija plaćanja" Width="Auto" Margin="5" Click="HistoryButton_Click"/>
+            <StackPanel Margin="5">
+                <TextBlock Text="Pretraga"/>
+                <TextBox x:Name="SearchBox" Width="200" Height="34" TextChanged="SearchBox_TextChanged" />
+            </StackPanel>
+        </StackPanel>
+
+
+        <!-- Tabela -->
+        <TabControl Grid.Row="2" Margin="5" x:Name="MyTabControl" SelectionChanged="TabControl_SelectionChanged">
+            <!-- Prvi Tab - Mušterije sa dugom -->
+            <TabItem Header="Mušterije">
+                <DataGrid Name="CustomerGrid" AutoGenerateColumns="False" IsReadOnly="True" 
+                  CanUserAddRows="False" SelectionMode="Single"
+                  MouseDoubleClick="CustomerGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="Auto"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="Auto"/>
+                        <DataGridTextColumn Header="Broj telefona" Binding="{Binding BrojTelefona}" Width="Auto"/>
+                        <DataGridTextColumn Header="Iznos duga" Binding="{Binding Dug}" Width="Auto"/>
+                        <DataGridTextColumn Header="Datum zaduženja" Binding="{Binding DatumZaduzenja, StringFormat=d}" Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Drugi Tab - Mušterije sa otplatom na rate -->
+            <TabItem Header="Otplata na rate">
+                <DataGrid Name="InstallmentGrid" AutoGenerateColumns="False" IsReadOnly="True" 
+                  CanUserAddRows="False" SelectionMode="Single"
+                  MouseDoubleClick="InstallmentGrid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="Auto"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="Auto"/>
+                        <DataGridTextColumn Header="Broj telefona" Binding="{Binding BrojTelefona}" Width="Auto"/>
+                        <DataGridTextColumn Header="Datum kupovine" Binding="{Binding DatumKupovine, StringFormat=d}" Width="Auto"/>
+                        <DataGridTextColumn Header="Artikal" Binding="{Binding Artikal}" Width="Auto"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="Auto"/>
+                        <DataGridTextColumn Header="Broj rata" Binding="{Binding BrojRata}" Width="Auto"/>
+                        <DataGridTextColumn Header="Iznos jedne rate" Binding="{Binding IznosRate}" Width="Auto"/>
+                        <DataGridTextColumn Header="Plaćeno rata" Binding="{Binding PlaceneRate}" Width="Auto"/>
+                        <DataGridTextColumn Header="Preostalo rata" Binding="{Binding PreostaloRata}" Width="Auto"/>
+                        <DataGridTextColumn Header="Uplaćeno" Binding="{Binding UplacenoUkupno}" Width="Auto"/>
+                        <DataGridTextColumn Header="Preostalo" Binding="{Binding UkupnoPreostalo}" Width="Auto"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+    
+</Window>
